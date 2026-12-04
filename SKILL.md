@@ -45,7 +45,15 @@ python -I automations.py list
 
 `new` blocks until the turn completes and prints `finalText` plus the turn status.
 
-`send THREAD "message" --mode now` sends immediately. On an idle thread it starts a turn and waits for the reply. On a running thread it uses `turn/steer` and returns the acknowledged `turnId` immediately. `delivery:"accepted"` confirms receipt. The original turn continues. To see its answer use `read THREAD --last 1` after completion. `--mode direct` also supports this behavior. `--mode queue` always schedules a separate follow-up turn. Default `auto` uses the shared owner when available and may queue on the standalone route. Choose `now` when immediate delivery matters.
+`send` behaves differently depending on the thread's state and on `--mode`:
+
+| `--mode` | Thread idle | Thread running a turn | Thread held by another process (for example the desktop chat) |
+|---|---|---|---|
+| `now`, `direct` | starts a new turn and waits for the reply | steers the running turn (`turn/steer`) and returns its `turnId` at once with `delivery:"accepted"`; the original turn continues, read its answer later with `read THREAD --last 1` | fails with `delivery:"not_sent"`; nothing is queued |
+| `queue` | queues a separate follow-up turn | queues it behind the running turn | queues it (queueing works even when another process holds the thread) |
+| `auto` (default) | same as `now` | queues behind the running turn | falls back to queueing (`mode:"queued"`) |
+
+Choose `now` when immediate delivery matters and a failure is acceptable. Choose `auto` when a later delivery is acceptable. A queued message only runs after the current turn ends and only when the thread's owner picks it up.
 
 - Shared local daemon: `python -I codex_ctl.py send THREAD "update" --mode now --owner daemon`.
 - Existing loopback owner: `python -I codex_ctl.py send THREAD "update" --mode now --owner ws://127.0.0.1:8765`. The target must belong to that server. `CODEX_CONTROL_OWNER` supplies the same setting across calls.
@@ -68,7 +76,7 @@ Default timeout is 1800 s for `send`, `queue --wait` and `wait`; raise it for lo
 
 ## Queued messages, waiting, and reading results
 
-- If a thread is loaded by the ChatGPT desktop app, `send` may be refused with "already has an active writer" even when `state` says idle. In `--mode auto` the script then falls back to `thread/queue/add` and prints `mode:"queued"` with a `note`: the message is queued, not failed, and the desktop app runs it as a new turn. Only the desktop app picks queued messages up; a thread the desktop app has not loaded may never run them, so confirm with `wait` and `read --last 1`.
+- If another process holds the thread (usually the ChatGPT desktop app having it open), a direct `send` is refused with "already has an active writer" even when `state` says idle. `--mode auto` then queues the message via `thread/queue/add` and returns `mode:"queued"` with a `note`; `--mode now` and `--mode direct` fail with `delivery:"not_sent"` instead. A queued message has not failed: it runs as a new turn only after the owner of the thread (normally the desktop app) picks it up, and if the owner has not loaded the thread it may never run. Confirm with `wait` and `read --last 1`.
 - `state` merges the session log with the newest turn from `thread/read`: an `inProgress` turn, or an `interrupted` turn without `completedAt`, counts as busy. Turn status lags: a queued turn can show `interrupted` for minutes before becoming `completed`. Do not trust a single `state` call right after queueing.
 - Waiting: follow "Required flow" above (`send` waits by default; `wait THREAD --after TURN_ID` for a baseline wait). Run these as background commands (or under Monitor). Never use a long foreground `sleep` in Claude Code; it is blocked.
 - `read --turns` can exceed 7 MB. Prefer `--last N` (compact summaries of the newest N turns: status, final agent message, last commands) or `--summary` (all turns, compact). Use `--turns` only with `--out FILE` and then read the part you need.

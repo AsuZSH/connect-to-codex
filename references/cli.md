@@ -42,7 +42,7 @@ Session management inside exec: `codex exec resume [SESSION_ID|--last] [PROMPT]`
 
 - `codex [PROMPT]` TUI; flags: `-a on-request|never`, `-s MODE`, `--search` (live web search), `--no-alt-screen`, `--no-daemon`, `--remote ADDR`, `--remote-auth-token-env VAR`, `--strict-config`.
 - `codex resume [ID|NAME|--last] [--all] [--include-non-interactive]`, `codex fork [ID|--last]` (TUI).
-- `codex queue --thread ID_OR_NAME --message TEXT [--resume] [--remote ADDR]` queue a message to an existing session.
+- `codex queue --thread ID_OR_NAME --message TEXT [--resume] [--remote ADDR]` is the native CLI command that queues a message to an existing session. It is not the same as `codex_ctl.py queue`. On Windows the npm `.cmd` shim cuts arguments at newlines and mangles `% & | ^`, so prefer `codex_ctl.py queue` or `send --mode queue` (with `--prompt-file` for multi-line text).
 - `codex archive|unarchive|delete SESSION` (id or name; delete is permanent).
 - `codex apply TASK_ID` apply the latest agent diff to the working tree via `git apply`.
 

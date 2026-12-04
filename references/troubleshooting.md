@@ -26,7 +26,7 @@ First checks: `codex --version`, `codex login status`, `codex doctor`, `python -
 
 - For immediate delivery use `--mode now` and the owning server. `mode:"steered"` identifies the live turn that acknowledged the message. On a private desktop thread use the native host tool where available.
 - `thread/queue/add` returns a submission receipt. Check `queuedId` before moving or deleting it. An idle thread may leave submissions pending until its owner resumes it.
-- Busy detection is a heuristic: a crashed turn leaves `task_started` as the last event; after 30 min of log silence it is reported as `stale` and sent directly. Use `--mode direct` or `--mode queue` to override.
+- Busy detection combines the rollout log with the newest turn. The log value `stale` (30 min of silence after `task_started`) is only a hint: if the newest turn is finished the thread is `idle`; if it is unfinished the state is `busy`, or `stalled` when there is evidence it stopped (see "Handling outcomes" in `SKILL.md`). Choose the route explicitly with `--mode now` (send immediately, may fail) or `--mode queue` (run after the current turn).
 - The Windows sandbox may refuse to start processes in read-only threads (a test `ping` was blocked); that is a sandbox limit, not a queue problem.
 
 ## Active writer, lagging state, big output

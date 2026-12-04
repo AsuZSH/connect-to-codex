@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bak
+codex-prompts/
+result.json
+.env

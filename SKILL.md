@@ -3,7 +3,7 @@ name: codex-control
 description: Control the ChatGPT desktop app's Codex agent (and the `codex` CLI) from external tools on Windows. Use when the user wants to list, read, create, continue, steer, interrupt, fork, rename, archive or review Codex sessions/threads, hand a task to Codex, run `codex exec` or `codex review`, query Codex models/config/MCP/skills, manage Codex desktop automations, or launch, focus, screenshot or quit the ChatGPT/Codex desktop app. Triggers include Codex, CodeX, ChatGPT desktop, 让Codex做, 控制Codex, Codex会话, Codex自动化.
 ---
 
-# Codex Session Tools
+# Connect to Codex
 
 Use the CLI from a terminal, script, editor or agent on Windows. Claude Code can also load this file as the `codex-control` skill. The desktop app and the CLI share `~/.codex` (sessions, config, automations), so sessions created or continued here appear in the desktop app's sidebar.
 

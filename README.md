@@ -1,4 +1,4 @@
-# Codex Session Tools
+# Connect to Codex
 
 [中文使用指南](README.zh-CN.md)
 
@@ -6,7 +6,7 @@ Use Codex sessions from other Windows software. A terminal, script, editor task 
 
 ## Get started
 
-Download `codex-session-tools.zip` and extract it anywhere. The examples below use the extracted folder as the working directory. [Download the release](https://github.com/AsuZSH/codex-session-tools/releases/latest)
+Download `connect-to-codex.zip` and extract it anywhere. The examples below use the extracted folder as the working directory. [Download the release](https://github.com/AsuZSH/connect-to-codex/releases/latest)
 
 Use Windows 10/11, Python 3.9+ and a configured `codex` CLI on `PATH`. For a shared app-server connection, install `websocket-client` in the Python environment that runs the tool. Automation commands on Python 3.9/3.10 also need `tomli`. Desktop window controls require the desktop app.
 

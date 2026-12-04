@@ -1,8 +1,8 @@
-# Codex 会话工具（Codex Session Tools）
+# Connect to Codex
 
 你可以从自己的软件里列出 Codex 会话、给正在运行的会话追加要求，也可以发起代码审查并取回正文。各软件共用 `scripts/codex_ctl.py` 这个命令行入口，从标准输出读取 JSON。
 
-下载并解压 `codex-session-tools.zip`，进入解压目录。需要 Windows 10/11、Python 3.9 或以上，以及已配置好、能在终端运行的 `codex`。[下载发布包](https://github.com/AsuZSH/codex-session-tools/releases/latest)
+下载并解压 `connect-to-codex.zip`，进入解压目录。需要 Windows 10/11、Python 3.9 或以上，以及已配置好、能在终端运行的 `codex`。[下载发布包](https://github.com/AsuZSH/connect-to-codex/releases/latest)
 
 | 调用方 | 可以怎么用 |
 | --- | --- |

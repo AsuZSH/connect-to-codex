@@ -17,7 +17,7 @@ import sys
 import threading
 import time
 
-CLIENT_INFO = {'name': 'claude-codex-control', 'title': 'Claude Codex Control', 'version': '1.0.0'}
+CLIENT_INFO = {'name': 'claude-codex-control', 'title': 'Codex Session Tools', 'version': '1.1.0'}
 
 
 class RpcError(RuntimeError):

@@ -2,7 +2,9 @@
 
 [中文使用指南](README.zh-CN.md)
 
-Use Codex sessions from other Windows software. A terminal, script, editor task or coding agent can run `scripts/codex_ctl.py` and read its JSON output. You can list sessions, read replies, send a follow-up to a running turn and get the text of a finished code review.
+**Connect to Codex lets you work with Codex sessions in the ChatGPT desktop app from the desktop AI assistant you already use.** If your Claude or Gemini desktop client (or another agent) can run local commands on Windows, configure it to call `scripts/codex_ctl.py`. Then you can ask in that same chat, “Have Codex review my uncommitted changes and show me the findings here.”
+
+A terminal, script, editor task or coding agent can run `scripts/codex_ctl.py` and read its JSON output. You can list sessions, read replies, send a follow-up to a running turn and get the text of a finished code review.
 
 ## Get started
 

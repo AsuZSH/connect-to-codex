@@ -1,5 +1,7 @@
 # Connect to Codex
 
+**Connect to Codex 让你从常用的桌面 AI 助手调用 ChatGPT 桌面应用里的 Codex 会话。** 如果你用的 Claude 桌面端、Gemini 桌面端或其他 Agent 支持在 Windows 上运行本地命令，就可以把 `scripts/codex_ctl.py` 接入这个助手。之后，直接在当前对话里说“让 Codex 审查我还没提交的改动，把发现的问题发到这里”就可以了。
+
 你可以从自己的软件里列出 Codex 会话、给正在运行的会话追加要求，也可以发起代码审查并取回正文。各软件共用 `scripts/codex_ctl.py` 这个命令行入口，从标准输出读取 JSON。
 
 下载并解压 `connect-to-codex.zip`，进入解压目录。需要 Windows 10/11、Python 3.9 或以上，以及已配置好、能在终端运行的 `codex`。[下载发布包](https://github.com/AsuZSH/connect-to-codex/releases/latest)
